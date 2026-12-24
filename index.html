@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Windstruck · 2004</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #101a31;
+        color: #f3efe8;
+        font-family: Inter, system-ui, sans-serif;
+        overflow-x: hidden;
+      }
+
+      /* ---------- wind ---------- */
+      .wind {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      .wind path {
+        fill: none;
+        stroke: #a9bbdc;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        vector-effect: non-scaling-stroke;
+        stroke-dasharray: 35 65;
+        opacity: 0.25;
+        animation: blow 9s linear infinite;
+      }
+      .wind path:nth-child(2) {
+        animation-duration: 13s;
+        animation-delay: -4s;
+        opacity: 0.18;
+      }
+      .wind path:nth-child(3) {
+        animation-duration: 11s;
+        animation-delay: -7s;
+      }
+      .wind path:nth-child(4) {
+        animation-duration: 15s;
+        animation-delay: -2s;
+        opacity: 0.15;
+      }
+      @keyframes blow {
+        from {
+          stroke-dashoffset: 100;
+        }
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+      .wind {
+        transition: opacity 1s;
+      }
+      body.playing .wind {
+        opacity: 0.4;
+      }
+
+      /* ---------- layout ---------- */
+      main {
+        position: relative;
+        width: min(94vw, 1270px, 145vh);
+        padding: 24px 0;
+      }
+      .label {
+        color: #f2b98a;
+        font-weight: 600;
+        font-size: 18px;
+        letter-spacing: 0.18em;
+        margin-bottom: 22px;
+      }
+
+      .screen {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        width: 100%;
+        background: #1d2b4a;
+        border-radius: 20px;
+        overflow: hidden;
+      }
+
+      /* YouTube tepa/pastdagi qora joyi va yozuvlarini kesib tashlaydi */
+      iframe,
+      #player {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+        transform: scale(
+          1.28
+        ); /* Agar yozuvlar baribir ko'rinsa, 1.32 ga oshiring */
+        pointer-events: auto;
+      }
+
+      .overlay {
+        position: absolute;
+        inset: 0;
+        border: 0;
+        cursor: pointer;
+        z-index: 2;
+        display: grid;
+        place-items: center;
+        background: #1d2b4a;
+        transition:
+          opacity 0.5s,
+          visibility 0.5s;
+      }
+      .overlay.hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+      .play {
+        width: clamp(56px, 9vw, 120px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: #f2b98a;
+        display: grid;
+        place-items: center;
+        transition: transform 0.25s;
+      }
+      .play svg {
+        width: 34%;
+        margin-left: 6%;
+        fill: #101a31;
+      }
+      .overlay:hover .play,
+      .overlay:focus-visible .play {
+        transform: scale(1.07);
+      }
+      h1 {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: clamp(24px, 3vw, 38px);
+        margin-top: 22px;
+      }
+      .meta {
+        color: #9fb0d0;
+        font-size: clamp(15px, 1.7vw, 22px);
+        margin-top: 6px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .wind path {
+          animation: none;
+          stroke-dasharray: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg
+      class="wind"
+      viewBox="0 0 1366 768"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path
+        pathLength="100"
+        d="M-100 130 C 120 -20, 320 -30, 560 50 S 1000 140, 1466 40"
+      />
+      <path
+        pathLength="100"
+        d="M-100 420 C 250 330, 500 500, 800 430 S 1200 300, 1466 380"
+      />
+      <path
+        pathLength="100"
+        d="M-100 720 C 300 640, 600 790, 900 690 S 1220 590, 1466 650"
+      />
+      <path
+        pathLength="100"
+        d="M-100 790 C 400 760, 700 690, 1000 640 S 1300 650, 1466 700"
+      />
+    </svg>
+
+    <main>
+      <p class="label">WINDSTRUCK &nbsp;·&nbsp; 2004</p>
+
+      <div class="screen">
+        <div id="player"></div>
+
+        <button class="overlay" id="overlay" aria-label="Play">
+          <span class="play"
+            ><svg viewBox="0 0 10 12"><path d="M0 0L10 6L0 12Z" /></svg
+          ></span>
+        </button>
+      </div>
+
+      <h1 id="title"></h1>
+      <p class="meta" id="meta"></p>
+    </main>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script>
+      // ========= YOUR SETTINGS =========
+      const YOUTUBE_LINK = "https://youtu.be/9Ae_SnRg7MM?si=tHCvG4FzV9yAWFzQ";
+      const SCENE_TITLE = "Scene title goes here";
+      const START_AT = "00:00:00"; // soat:daqiqa:soniya
+      // =================================
+
+      const overlay = document.getElementById("overlay");
+      const startSeconds = START_AT.split(":").reduce(
+        (t, n) => t * 60 + Number(n),
+        0,
+      );
+
+      function getYouTubeId(url) {
+        const match = url.match(
+          /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/,
+        );
+        return match ? match[1] : url;
+      }
+
+      document.getElementById("title").textContent = SCENE_TITLE;
+      document.getElementById("meta").textContent =
+        `Starts at ${START_AT} · Windstruck`;
+
+      let ytPlayer;
+      function onYouTubeIframeAPIReady() {
+        ytPlayer = new YT.Player("player", {
+          videoId: getYouTubeId(YOUTUBE_LINK),
+          playerVars: {
+            start: startSeconds,
+            rel: 0,
+            playsinline: 1,
+            vq: "hd1080",
+            controls: 0,
+            modestbranding: 1,
+            iv_load_policy: 3,
+            disablekb: 1,
+          },
+          events: {
+            onReady: (e) => e.target.setPlaybackQuality("hd1080"),
+            onStateChange: (e) => {
+              if (e.data === YT.PlayerState.PLAYING) {
+                e.target.setPlaybackQuality("hd1080");
+              }
+              if (e.data === YT.PlayerState.ENDED) {
+                overlay.classList.remove("hidden");
+                document.body.classList.remove("playing");
+              }
+            },
+          },
+        });
+      }
+
+      overlay.addEventListener("click", () => {
+        overlay.classList.add("hidden");
+        document.body.classList.add("playing");
+        if (ytPlayer && ytPlayer.playVideo) {
+          ytPlayer.setPlaybackQuality("hd1080");
+          ytPlayer.playVideo();
+        }
+      });
+    </script>
+  </body>
+</html>
