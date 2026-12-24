@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -15,8 +15,9 @@
         margin: 0;
         padding: 0;
       }
+
       body {
-        min-height: 100vh;
+        min-height: 100dvh;
         display: grid;
         place-items: center;
         background: #101a31;
@@ -32,6 +33,7 @@
         width: 100%;
         height: 100%;
         pointer-events: none;
+        transition: opacity 1s;
       }
       .wind path {
         fill: none;
@@ -65,9 +67,6 @@
           stroke-dashoffset: 0;
         }
       }
-      .wind {
-        transition: opacity 1s;
-      }
       body.playing .wind {
         opacity: 0.4;
       }
@@ -75,15 +74,16 @@
       /* ---------- layout ---------- */
       main {
         position: relative;
-        width: min(94vw, 1270px, 145vh);
-        padding: 24px 0;
+        width: min(92vw, 1200px, 145vh);
+        padding: clamp(16px, 3vh, 28px) 0;
       }
+
       .label {
         color: #f2b98a;
         font-weight: 600;
-        font-size: 18px;
-        letter-spacing: 0.18em;
-        margin-bottom: 22px;
+        font-size: clamp(11px, 2.2vw, 18px);
+        letter-spacing: clamp(0.12em, 0.25vw, 0.18em);
+        margin-bottom: clamp(12px, 2.4vh, 22px);
       }
 
       .screen {
@@ -91,42 +91,46 @@
         aspect-ratio: 16 / 9;
         width: 100%;
         background: #1d2b4a;
-        border-radius: 20px;
+        border-radius: clamp(12px, 2vw, 20px);
         overflow: hidden;
+        isolation: isolate;
       }
 
-      /* YouTube tepa/pastdagi qora joyi va yozuvlarini kesib tashlaydi */
       iframe,
       #player {
+        position: absolute;
+        inset: 0;
         width: 100%;
         height: 100%;
         border: 0;
         display: block;
-        transform: scale(
-          1.28
-        ); /* Agar yozuvlar baribir ko'rinsa, 1.32 ga oshiring */
+        transform: scale(1.28);
+        transform-origin: center;
         pointer-events: auto;
       }
 
       .overlay {
         position: absolute;
         inset: 0;
+        width: 100%;
+        height: 100%;
         border: 0;
+        border-radius: inherit;
         cursor: pointer;
         z-index: 2;
         display: grid;
         place-items: center;
         background: #1d2b4a;
-        transition:
-          opacity 0.5s,
-          visibility 0.5s;
+        transition: opacity 0.5s, visibility 0.5s;
       }
       .overlay.hidden {
         opacity: 0;
         visibility: hidden;
+        pointer-events: none;
       }
+
       .play {
-        width: clamp(56px, 9vw, 120px);
+        width: clamp(52px, 9vw, 120px);
         aspect-ratio: 1;
         border-radius: 50%;
         background: #f2b98a;
@@ -143,15 +147,24 @@
       .overlay:focus-visible .play {
         transform: scale(1.07);
       }
+
       h1 {
         font-family: "Playfair Display", Georgia, serif;
-        font-size: clamp(24px, 3vw, 38px);
-        margin-top: 22px;
+        font-size: clamp(22px, 3vw, 38px);
+        line-height: 1.2;
+        margin-top: clamp(14px, 2.4vh, 22px);
       }
       .meta {
         color: #9fb0d0;
-        font-size: clamp(15px, 1.7vw, 22px);
+        font-size: clamp(13px, 1.7vw, 22px);
         margin-top: 6px;
+      }
+
+      @media (max-width: 600px) {
+        iframe,
+        #player {
+          transform: scale(1);
+        }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -166,7 +179,7 @@
     <svg
       class="wind"
       viewBox="0 0 1366 768"
-      preserveAspectRatio="none"
+      preserveAspectRatio="xMidYMid slice"
       aria-hidden="true"
     >
       <path
@@ -194,9 +207,9 @@
         <div id="player"></div>
 
         <button class="overlay" id="overlay" aria-label="Play">
-          <span class="play"
-            ><svg viewBox="0 0 10 12"><path d="M0 0L10 6L0 12Z" /></svg
-          ></span>
+          <span class="play">
+            <svg viewBox="0 0 10 12"><path d="M0 0L10 6L0 12Z" /></svg>
+          </span>
         </button>
       </div>
 
@@ -204,7 +217,6 @@
       <p class="meta" id="meta"></p>
     </main>
 
-    <script src="https://www.youtube.com/iframe_api"></script>
     <script>
       // ========= YOUR SETTINGS =========
       const YOUTUBE_LINK = "https://youtu.be/9Ae_SnRg7MM?si=tHCvG4FzV9yAWFzQ";
@@ -215,41 +227,56 @@
       const overlay = document.getElementById("overlay");
       const startSeconds = START_AT.split(":").reduce(
         (t, n) => t * 60 + Number(n),
-        0,
+        0
       );
 
       function getYouTubeId(url) {
         const match = url.match(
-          /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/,
+          /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/
         );
         return match ? match[1] : url;
       }
 
       document.getElementById("title").textContent = SCENE_TITLE;
-      document.getElementById("meta").textContent =
-        `Starts at ${START_AT} · Windstruck`;
+      document.getElementById(
+        "meta"
+      ).textContent = `Starts at ${START_AT} · Windstruck`;
 
-      let ytPlayer;
-      function onYouTubeIframeAPIReady() {
+      let ytPlayer = null;
+      let playerReady = false;
+      let pendingPlay = false;
+
+      function initPlayer() {
+        if (ytPlayer) return;
+
+        const playerVars = {
+          start: startSeconds,
+          rel: 0,
+          playsinline: 1,
+          controls: 1,
+          modestbranding: 1,
+          iv_load_policy: 3,
+          enablejsapi: 1,
+        };
+
+        if (window.location.origin.startsWith("http")) {
+          playerVars.origin = window.location.origin;
+        }
+
         ytPlayer = new YT.Player("player", {
           videoId: getYouTubeId(YOUTUBE_LINK),
-          playerVars: {
-            start: startSeconds,
-            rel: 0,
-            playsinline: 1,
-            vq: "hd1080",
-            controls: 0,
-            modestbranding: 1,
-            iv_load_policy: 3,
-            disablekb: 1,
-          },
+          playerVars,
           events: {
-            onReady: (e) => e.target.setPlaybackQuality("hd1080"),
-            onStateChange: (e) => {
-              if (e.data === YT.PlayerState.PLAYING) {
-                e.target.setPlaybackQuality("hd1080");
+            onReady: (e) => {
+              playerReady = true;
+              if (pendingPlay) {
+                pendingPlay = false;
+                e.target.playVideo();
               }
+            },
+            onStateChange: (e) => {
               if (e.data === YT.PlayerState.ENDED) {
+                e.target.seekTo(startSeconds, true);
                 overlay.classList.remove("hidden");
                 document.body.classList.remove("playing");
               }
@@ -258,12 +285,27 @@
         });
       }
 
+      window.onYouTubeIframeAPIReady = initPlayer;
+
+      if (window.YT && window.YT.Player) {
+        initPlayer();
+      } else {
+        const tag = document.createElement("script");
+        tag.src = "https://www.youtube.com/iframe_api";
+        document.head.appendChild(tag);
+      }
+
       overlay.addEventListener("click", () => {
         overlay.classList.add("hidden");
         document.body.classList.add("playing");
-        if (ytPlayer && ytPlayer.playVideo) {
-          ytPlayer.setPlaybackQuality("hd1080");
+        if (
+          playerReady &&
+          ytPlayer &&
+          typeof ytPlayer.playVideo === "function"
+        ) {
           ytPlayer.playVideo();
+        } else {
+          pendingPlay = true;
         }
       });
     </script>
