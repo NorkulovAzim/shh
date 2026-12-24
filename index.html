@@ -20,8 +20,8 @@
         min-height: 100dvh;
         display: grid;
         place-items: center;
-        background: #101a31;
-        color: #f3efe8;
+        background: linear-gradient(160deg, #fff7f4, #fde3ec 55%, #eee4fb) fixed;
+        color: #5a3148;
         font-family: Inter, system-ui, sans-serif;
         overflow-x: hidden;
       }
@@ -37,18 +37,18 @@
       }
       .wind path {
         fill: none;
-        stroke: #a9bbdc;
+        stroke: #d98aa6;
         stroke-width: 1.5;
         stroke-linecap: round;
         vector-effect: non-scaling-stroke;
         stroke-dasharray: 35 65;
-        opacity: 0.25;
+        opacity: 0.6;
         animation: blow 9s linear infinite;
       }
       .wind path:nth-child(2) {
         animation-duration: 13s;
         animation-delay: -4s;
-        opacity: 0.18;
+        opacity: 0.45;
       }
       .wind path:nth-child(3) {
         animation-duration: 11s;
@@ -57,7 +57,7 @@
       .wind path:nth-child(4) {
         animation-duration: 15s;
         animation-delay: -2s;
-        opacity: 0.15;
+        opacity: 0.4;
       }
       @keyframes blow {
         from {
@@ -71,15 +71,47 @@
         opacity: 0.4;
       }
 
+      /* ---------- gul barglari ---------- */
+      .petal {
+        position: fixed;
+        left: -6vw;
+        width: 15px;
+        height: 11px;
+        z-index: 3;
+        background: linear-gradient(135deg, #ffc2d4, #ee7fa3);
+        border-radius: 100% 0 100% 40%;
+        opacity: 0.85;
+        pointer-events: none;
+        animation: fly linear infinite;
+        transition: opacity 1s;
+      }
+      @keyframes fly {
+        0% {
+          transform: translate(0, 0) rotate(0);
+        }
+        33% {
+          transform: translate(38vw, -40px) rotate(260deg);
+        }
+        66% {
+          transform: translate(74vw, 35px) rotate(520deg);
+        }
+        100% {
+          transform: translate(115vw, -10px) rotate(820deg);
+        }
+      }
+      body.playing .petal {
+        opacity: 0.3;
+      }
+
       /* ---------- layout ---------- */
       main {
         position: relative;
-        width: min(92vw, 1200px, 145vh);
+        width: min(92vw, 1200px, max(280px, (100vh - 210px) * 16 / 9));
         padding: clamp(16px, 3vh, 28px) 0;
       }
 
       .label {
-        color: #f2b98a;
+        color: #d9668c;
         font-weight: 600;
         font-size: clamp(11px, 2.2vw, 18px);
         letter-spacing: clamp(0.12em, 0.25vw, 0.18em);
@@ -90,10 +122,11 @@
         position: relative;
         aspect-ratio: 16 / 9;
         width: 100%;
-        background: #1d2b4a;
+        background: #f9dbe3;
         border-radius: clamp(12px, 2vw, 20px);
         overflow: hidden;
         isolation: isolate;
+        box-shadow: 0 18px 50px rgba(180, 80, 120, 0.22);
       }
 
       /* YouTube tepa va pastki ramkasini butunlay .screen dan tashqariga chiqaradi */
@@ -120,7 +153,7 @@
         z-index: 2;
         display: grid;
         place-items: center;
-        background: #1d2b4a;
+        background: #f9dbe3;
         transition: opacity 0.5s, visibility 0.5s;
       }
       .overlay.hidden {
@@ -133,7 +166,7 @@
         width: clamp(52px, 9vw, 120px);
         aspect-ratio: 1;
         border-radius: 50%;
-        background: #f2b98a;
+        background: #d9668c;
         display: grid;
         place-items: center;
         transition: transform 0.25s;
@@ -141,7 +174,7 @@
       .play svg {
         width: 34%;
         margin-left: 6%;
-        fill: #101a31;
+        fill: #fff;
       }
       .overlay:hover .play,
       .overlay:focus-visible .play {
@@ -155,7 +188,7 @@
         margin-top: clamp(14px, 2.4vh, 22px);
       }
       .meta {
-        color: #9fb0d0;
+        color: #9a6c84;
         font-size: clamp(13px, 1.7vw, 22px);
         margin-top: 6px;
       }
@@ -164,6 +197,9 @@
         .wind path {
           animation: none;
           stroke-dasharray: none;
+        }
+        .petal {
+          display: none;
         }
       }
     </style>
@@ -193,13 +229,54 @@
       />
     </svg>
 
+    <i
+      class="petal"
+      aria-hidden="true"
+      style="top: 6%; animation-duration: 9s; animation-delay: -1s"
+    ></i>
+    <i
+      class="petal"
+      aria-hidden="true"
+      style="top: 18%; animation-duration: 12s; animation-delay: -7s"
+    ></i>
+    <i
+      class="petal"
+      aria-hidden="true"
+      style="top: 33%; animation-duration: 10s; animation-delay: -4s"
+    ></i>
+    <i
+      class="petal"
+      aria-hidden="true"
+      style="top: 55%; animation-duration: 13s; animation-delay: -2s"
+    ></i>
+    <i
+      class="petal"
+      aria-hidden="true"
+      style="top: 68%; animation-duration: 8s; animation-delay: -6s"
+    ></i>
+    <i
+      class="petal"
+      aria-hidden="true"
+      style="top: 80%; animation-duration: 11s; animation-delay: -9s"
+    ></i>
+    <i
+      class="petal"
+      aria-hidden="true"
+      style="top: 90%; animation-duration: 9.5s; animation-delay: -3s"
+    ></i>
+    <i
+      class="petal"
+      aria-hidden="true"
+      style="top: 45%; animation-duration: 14s; animation-delay: -11s"
+    ></i>
+
     <main>
       <p class="label">WINDSTRUCK &nbsp;·&nbsp; 2004</p>
 
       <div class="screen">
         <div id="player"></div>
 
-        <button class="overlay" id="overlay" aria-label="Play">
+        <button class="overlay" id="overlay" aria-label="Videoni ko'rish">
           <span class="play">
             <svg viewBox="0 0 10 12"><path d="M0 0L10 6L0 12Z" /></svg>
           </span>
@@ -213,7 +290,7 @@
     <script>
       // ========= YOUR SETTINGS =========
       const YOUTUBE_LINK = "https://youtu.be/9Ae_SnRg7MM?si=tHCvG4FzV9yAWFzQ";
-      const SCENE_TITLE = "Scene title goes here";
+      const SCENE_TITLE = "Siz uchun kichik lavha 🌸";
       const START_AT = "00:00:00"; // soat:daqiqa:soniya
       // =================================
 
@@ -231,9 +308,8 @@
       }
 
       document.getElementById("title").textContent = SCENE_TITLE;
-      document.getElementById(
-        "meta"
-      ).textContent = `Starts at ${START_AT} · Windstruck`;
+      document.getElementById("meta").textContent =
+        "Kuningiz shamoldek yengil va chiroyli o'tsin";
 
       let ytPlayer = null;
       let playerReady = false;
@@ -306,6 +382,18 @@
         } else {
           pendingPlay = true;
         }
+
+        // Telefon videoni boshlashga ruxsat bermasa, YouTube tugmasini ochamiz
+        setTimeout(() => {
+          const playing =
+            ytPlayer &&
+            ytPlayer.getPlayerState &&
+            ytPlayer.getPlayerState() === 1;
+          if (!playing) {
+            overlay.classList.add("hidden");
+            document.querySelector("iframe").style.pointerEvents = "auto";
+          }
+        }, 3000);
       });
     </script>
   </body>
