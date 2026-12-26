@@ -6,7 +6,7 @@
     <title>Rahmat</title>
 
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -20,8 +20,8 @@
         min-height: 100dvh;
         display: grid;
         place-items: center;
-        background: linear-gradient(160deg, #fff7f4, #fde3ec 55%, #eee4fb) fixed;
-        color: #5a3148;
+        background: linear-gradient(160deg, #fffaf5, #ffe8d9 55%, #fff1e0) fixed;
+        color: #6b4232;
         font-family: Inter, system-ui, sans-serif;
         overflow-x: hidden;
       }
@@ -37,7 +37,7 @@
       }
       .wind path {
         fill: none;
-        stroke: #d98aa6;
+        stroke: #eaa583;
         stroke-width: 1.5;
         stroke-linecap: round;
         vector-effect: non-scaling-stroke;
@@ -78,7 +78,7 @@
         width: 15px;
         height: 11px;
         z-index: 3;
-        background: linear-gradient(135deg, #ffc2d4, #ee7fa3);
+        background: linear-gradient(135deg, #ffd9c2, #f6a67f);
         border-radius: 100% 0 100% 40%;
         opacity: 0.85;
         pointer-events: none;
@@ -111,7 +111,7 @@
       }
 
       .label {
-        color: #d9668c;
+        color: #e8906a;
         font-weight: 600;
         font-size: clamp(11px, 2.2vw, 18px);
         letter-spacing: clamp(0.12em, 0.25vw, 0.18em);
@@ -122,11 +122,11 @@
         position: relative;
         aspect-ratio: 16 / 9;
         width: 100%;
-        background: #f9dbe3;
+        background: #ffe3d3;
         border-radius: clamp(12px, 2vw, 20px);
         overflow: hidden;
         isolation: isolate;
-        box-shadow: 0 18px 50px rgba(180, 80, 120, 0.22);
+        box-shadow: 0 18px 50px rgba(190, 110, 70, 0.22);
       }
 
       /* YouTube tepa va pastki ramkasini butunlay .screen dan tashqariga chiqaradi */
@@ -153,7 +153,7 @@
         z-index: 2;
         display: grid;
         place-items: center;
-        background: #f9dbe3;
+        background: #ffe3d3;
         transition: opacity 0.5s, visibility 0.5s;
       }
       .overlay.hidden {
@@ -166,7 +166,7 @@
         width: clamp(52px, 9vw, 120px);
         aspect-ratio: 1;
         border-radius: 50%;
-        background: #d9668c;
+        background: #e8906a;
         display: grid;
         place-items: center;
         transition: transform 0.25s;
@@ -188,7 +188,7 @@
         margin-top: clamp(14px, 2.4vh, 22px);
       }
       .meta {
-        color: #9a6c84;
+        color: #a57a66;
         font-size: clamp(13px, 1.7vw, 22px);
         margin-top: 6px;
       }
@@ -199,6 +199,227 @@
           stroke-dasharray: none;
         }
         .petal {
+          display: none;
+        }
+      }
+
+      /* ---------- yumshoq nur dog'lari ---------- */
+      body::before,
+      body::after {
+        content: "";
+        position: fixed;
+        width: 60vmax;
+        height: 60vmax;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: -1;
+        animation: float 12s ease-in-out infinite alternate;
+      }
+      body::before {
+        top: -30vmax;
+        left: -20vmax;
+        background: radial-gradient(circle, #ffd3b8aa, transparent 65%);
+      }
+      body::after {
+        bottom: -30vmax;
+        right: -20vmax;
+        background: radial-gradient(circle, #ffe6b8aa, transparent 65%);
+        animation-delay: -6s;
+      }
+      @keyframes float {
+        to {
+          transform: translate(6vmax, 4vmax) scale(1.1);
+        }
+      }
+      body {
+        isolation: isolate;
+      }
+
+      /* ---------- video ramkasi va yozuv ---------- */
+      main {
+        text-align: center;
+      }
+      .screen {
+        outline: clamp(5px, 1vw, 10px) solid #fff;
+        box-shadow: 0 24px 70px rgba(190, 110, 70, 0.3);
+      }
+      h1 {
+        font-family: Caveat, "Playfair Display", cursive;
+        font-size: clamp(30px, 5vw, 56px);
+        margin-top: clamp(18px, 3vh, 30px);
+      }
+      .play {
+        animation: pulse 2s ease-out infinite;
+      }
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(232, 144, 106, 0.5);
+        }
+        100% {
+          box-shadow: 0 0 0 28px rgba(232, 144, 106, 0);
+        }
+      }
+
+      /* sahifa ochilgach elementlar birin-ketin chiqadi */
+      .screen,
+      h1 {
+        opacity: 0;
+        transform: translateY(34px) scale(0.96);
+        transition: opacity 0.9s, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      h1 {
+        transition-delay: 0.45s;
+      }
+      body.revealed .screen,
+      body.revealed h1 {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ---------- ochilish: konvert ---------- */
+      .intro {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        border: 0;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 28px;
+        background: linear-gradient(160deg, #fffaf5, #ffe8d9 55%, #fff1e0);
+        color: #6b4232;
+        font-family: Caveat, cursive;
+        transition: opacity 0.8s, visibility 0.8s;
+      }
+      .intro strong {
+        font-size: clamp(30px, 6vw, 46px);
+      }
+      .intro small {
+        font: 400 14px Inter, system-ui, sans-serif;
+        color: #a57a66;
+        animation: blink 1.8s ease-in-out infinite;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0.35;
+        }
+      }
+      .envelope {
+        position: relative;
+        display: block;
+        width: min(72vw, 300px);
+        aspect-ratio: 3 / 2;
+        margin-top: 50px;
+        perspective: 800px;
+        animation: bob 3s ease-in-out infinite;
+        filter: drop-shadow(0 18px 24px rgba(190, 110, 70, 0.3));
+      }
+      @keyframes bob {
+        50% {
+          transform: translateY(-10px) rotate(-1.5deg);
+        }
+      }
+      .envelope > span {
+        position: absolute;
+        display: block;
+      }
+      .back {
+        inset: 0;
+        background: #f2ac88;
+        border-radius: 10px;
+      }
+      .letter {
+        left: 8%;
+        right: 8%;
+        top: 10%;
+        bottom: 8%;
+        background: #fff;
+        border-radius: 8px;
+        font-size: 40px;
+        line-height: 2.2;
+        color: #e8906a;
+        text-align: center;
+        transition: transform 0.8s 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .front {
+        inset: 0;
+        background: #ffc9ab;
+        border-radius: 0 0 10px 10px;
+        clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+        z-index: 2;
+      }
+      .flap {
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 58%;
+        background: #fbbb98;
+        z-index: 3;
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+        transform-origin: top;
+        transition: transform 0.6s, z-index 0s 0.3s;
+      }
+      .seal {
+        left: calc(50% - 24px);
+        top: calc(58% - 30px);
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: #db7b52;
+        color: #fff;
+        font-size: 24px;
+        line-height: 48px;
+        text-align: center;
+        z-index: 4;
+        transition: opacity 0.3s;
+      }
+      .intro.open .envelope {
+        animation: none;
+      }
+      .intro.open .flap {
+        transform: rotateX(180deg);
+        z-index: 0;
+      }
+      .intro.open .seal {
+        opacity: 0;
+      }
+      .intro.open .letter {
+        transform: translateY(-55%);
+      }
+      .intro.done {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      .burst {
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        z-index: 11;
+        animation: burst 1.6s cubic-bezier(0.15, 0.7, 0.3, 1) forwards;
+      }
+      @keyframes burst {
+        to {
+          transform: translate(var(--x), var(--y)) rotate(600deg);
+          opacity: 0;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .envelope,
+        .play,
+        .intro small,
+        body::before,
+        body::after {
+          animation: none;
+        }
+        .screen,
+        h1 {
+          transform: none;
+        }
+        .burst {
           display: none;
         }
       }
@@ -270,7 +491,19 @@
       style="top: 45%; animation-duration: 14s; animation-delay: -11s"
     ></i>
 
-    <main>
+    <button class="intro" id="intro">
+      <strong>◡̈</strong>
+      <span class="envelope" aria-hidden="true">
+        <span class="back"></span>
+        <span class="letter">✿</span>
+        <span class="front"></span>
+        <span class="flap"></span>
+        <span class="seal">✿</span>
+      </span>
+      <small>Ochish uchun bosing</small>
+    </button>
+
+    <main inert>
       <div class="screen">
         <div id="player"></div>
 
@@ -287,7 +520,7 @@
 
     <script>
       const YOUTUBE_LINK = "https://youtu.be/9Ae_SnRg7MM?si=tHCvG4FzV9yAWFzQ";
-      const SCENE_TITLE = " Kitob uchun katta rahmat ☺︎";
+      const SCENE_TITLE = "Kitob uchun katta rahmat\u00a0☺︎";
       const START_AT = "00:00:00";
 
       const overlay = document.getElementById("overlay");
@@ -389,6 +622,28 @@
             document.querySelector("iframe").style.pointerEvents = "auto";
           }
         }, 3000);
+      });
+
+      // ---------- ochilish animatsiyasi ----------
+      const intro = document.getElementById("intro");
+      intro.addEventListener("click", () => {
+        if (intro.classList.contains("open")) return;
+        intro.classList.add("open");
+        setTimeout(() => {
+          intro.classList.add("done");
+          document.body.classList.add("revealed");
+          document.querySelector("main").inert = false;
+          for (let i = 0; i < 40; i++) {
+            const p = document.createElement("i");
+            p.className = "petal burst";
+            const angle = Math.random() * Math.PI * 2;
+            const far = 25 + Math.random() * 40;
+            p.style.setProperty("--x", Math.cos(angle) * far + "vmax");
+            p.style.setProperty("--y", Math.sin(angle) * far + "vmax");
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 1700);
+          }
+        }, 1500);
       });
     </script>
   </body>
