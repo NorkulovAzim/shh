@@ -423,6 +423,80 @@
           display: none;
         }
       }
+
+      /* ---------- harflab yoziladigan yozuv ---------- */
+      h1 span {
+        opacity: 0;
+      }
+      body.revealed h1 span {
+        animation: write 0.25s ease-out forwards;
+      }
+      @keyframes write {
+        from {
+          opacity: 0;
+          filter: blur(3px);
+        }
+        to {
+          opacity: 1;
+          filter: none;
+        }
+      }
+
+      /* ---------- qog'oz samolyotcha ---------- */
+      .plane {
+        position: fixed;
+        left: -80px;
+        top: 16%;
+        width: clamp(38px, 6vw, 62px);
+        z-index: 4;
+        pointer-events: none;
+        opacity: 0;
+        transition: visibility 0.5s;
+      }
+      body.revealed .plane {
+        animation: plane 16s linear 2s infinite;
+      }
+      body.playing .plane {
+        visibility: hidden;
+      }
+      @keyframes plane {
+        0% {
+          transform: translate(0, 0) rotate(8deg);
+          opacity: 1;
+        }
+        12% {
+          transform: translate(28vw, -6vh) rotate(-10deg);
+          opacity: 1;
+        }
+        25% {
+          transform: translate(55vw, 3vh) rotate(12deg);
+          opacity: 1;
+        }
+        38% {
+          transform: translate(82vw, -4vh) rotate(-8deg);
+          opacity: 1;
+        }
+        50% {
+          transform: translate(115vw, -9vh) rotate(-4deg);
+          opacity: 1;
+        }
+        51%,
+        100% {
+          transform: translate(115vw, -9vh);
+          opacity: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        h1 span {
+          opacity: 1;
+        }
+        body.revealed h1 span {
+          animation: none;
+        }
+        .plane {
+          display: none;
+        }
+      }
     </style>
   </head>
   <body>
@@ -503,6 +577,30 @@
       <small>Ochish uchun bosing</small>
     </button>
 
+    <svg class="plane" viewBox="0 0 64 44" aria-hidden="true">
+      <path
+        d="M2 16 L62 2 L24 26 Z"
+        fill="#fff"
+        stroke="#db7b52"
+        stroke-width="1.5"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M24 26 L62 2 L42 40 Z"
+        fill="#ffe3d3"
+        stroke="#db7b52"
+        stroke-width="1.5"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M24 26 L26 40 L33 32 Z"
+        fill="#fbbb98"
+        stroke="#db7b52"
+        stroke-width="1.5"
+        stroke-linejoin="round"
+      />
+    </svg>
+
     <main inert>
       <div class="screen">
         <div id="player"></div>
@@ -536,7 +634,15 @@
         return match ? match[1] : url;
       }
 
-      document.getElementById("title").textContent = SCENE_TITLE;
+      // har bir harf navbat bilan chiqadi
+      const title = document.getElementById("title");
+      title.setAttribute("aria-label", SCENE_TITLE);
+      SCENE_TITLE.match(/.\uFE0E?/gu).forEach((letter, i) => {
+        const span = document.createElement("span");
+        span.textContent = letter;
+        span.style.animationDelay = 1 + i * 0.09 + "s";
+        title.appendChild(span);
+      });
       document.getElementById("meta").textContent = "";
 
       let ytPlayer = null;
