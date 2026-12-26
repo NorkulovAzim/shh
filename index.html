@@ -26,7 +26,6 @@
         overflow-x: hidden;
       }
 
-      /* ---------- wind ---------- */
       .wind {
         position: fixed;
         inset: 0;
@@ -71,7 +70,6 @@
         opacity: 0.4;
       }
 
-      /* ---------- gul barglari ---------- */
       .petal {
         position: fixed;
         left: -6vw;
@@ -103,7 +101,6 @@
         opacity: 0.3;
       }
 
-      /* ---------- layout ---------- */
       main {
         position: relative;
         width: min(92vw, 1200px, max(280px, (100vh - 210px) * 16 / 9));
@@ -129,7 +126,6 @@
         box-shadow: 0 18px 50px rgba(190, 110, 70, 0.22);
       }
 
-      /* YouTube tepa va pastki ramkasini butunlay .screen dan tashqariga chiqaradi */
       iframe,
       #player {
         position: absolute;
@@ -203,7 +199,6 @@
         }
       }
 
-      /* ---------- yumshoq nur dog'lari ---------- */
       body::before,
       body::after {
         content: "";
@@ -235,7 +230,6 @@
         isolation: isolate;
       }
 
-      /* ---------- video ramkasi va yozuv ---------- */
       main {
         text-align: center;
       }
@@ -260,7 +254,6 @@
         }
       }
 
-      /* sahifa ochilgach elementlar birin-ketin chiqadi */
       .screen,
       h1 {
         opacity: 0;
@@ -276,7 +269,6 @@
         transform: none;
       }
 
-      /* ---------- ochilish: konvert ---------- */
       .intro {
         position: fixed;
         inset: 0;
@@ -424,7 +416,6 @@
         }
       }
 
-      /* ---------- harflab yoziladigan yozuv ---------- */
       h1 span {
         opacity: 0;
       }
@@ -442,7 +433,6 @@
         }
       }
 
-      /* ---------- qog'oz samolyotcha ---------- */
       .plane {
         position: fixed;
         left: -80px;
@@ -634,7 +624,6 @@
         return match ? match[1] : url;
       }
 
-      // har bir harf navbat bilan chiqadi
       const title = document.getElementById("title");
       title.setAttribute("aria-label", SCENE_TITLE);
       SCENE_TITLE.match(/.\uFE0E?/gu).forEach((letter, i) => {
@@ -717,7 +706,6 @@
           pendingPlay = true;
         }
 
-        // Telefon videoni boshlashga ruxsat bermasa, YouTube tugmasini ochamiz
         setTimeout(() => {
           const playing =
             ytPlayer &&
@@ -730,7 +718,6 @@
         }, 3000);
       });
 
-      // ---------- ochilish animatsiyasi ----------
       const intro = document.getElementById("intro");
       intro.addEventListener("click", () => {
         if (intro.classList.contains("open")) return;
